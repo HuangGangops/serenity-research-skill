@@ -1,0 +1,39 @@
+{
+  "ticker": "EXAMPLE",
+  "company": "Example Co",
+  "market": "US/HK/A-share/Taiwan/Japan/Korea/Europe",
+  "notes": "Replace ratings with 0-5 scores. Run python scripts/serenity_scorecard.py --anchors for scoring anchors. Strong rankings need primary evidence; weak or social-only evidence will cap the final score.",
+  "factors": {
+    "demand_inflection": 0,
+    "architecture_coupling": 0,
+    "chokepoint_severity": 0,
+    "supplier_concentration": 0,
+    "expansion_difficulty": 0,
+    "evidence_quality": 0,
+    "valuation_disconnect": 0,
+    "catalyst_timing": 0
+  },
+  "penalties": {
+    "dilution_financing": 0,
+    "governance": 0,
+    "geopolitics": 0,
+    "liquidity": 0,
+    "hype_risk": 0,
+    "accounting_quality": 0,
+    "cyclicality": 0,
+    "alternative_design_risk": 0
+  },
+  "evidence": [
+    {
+      "claim": "",
+      "source": "",
+      "strength": "primary/medium/weak"
+    }
+  ],
+  "what_could_weaken_view": [
+    "",
+    "",
+    ""
+  ]
+}
+
