@@ -2,7 +2,7 @@
 
 # Serenity Research Skill
 
-### 让投资研究 Agent 像供应链瓶颈猎人一样工作
+### 一个给投资研究 Agent 用的供应链卡点研究包
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md-black)](SKILL.md)
@@ -11,66 +11,20 @@
 
 </div>
 
-Serenity Research Skill 是一个面向投资研究 Agent 的 Agent Skill。它把公开可观察到的 Serenity / @aleabitoreddit 式研究路径做成可复用工作流：从一个市场热点出发，拆产业链，找供应链卡点，筛候选公司，再用公告、财报、客户、产能、订单和风险去验证。
+有些市场热点看起来很热，但一问“到底卡在哪里”，答案就开始发虚。
 
-它的目标不是替你下单，而是把“这个方向很火”变成一份能继续深挖的研究优先级清单。
+AI 半导体、CPO、机器人、HBM、数据中心电力、先进封装，这些方向每天都有新闻、截图、KOL 观点和股价异动。麻烦在于热度经常混在一起：谁只是受益，谁真的卡住扩产，哪些证据已经落到公告和财报里，哪些还只是社媒线索。
 
-```text
-市场故事 -> 系统变化 -> 必要零部件 -> 产业链层级
--> 供应链卡点 -> 候选公司 -> 证据强度 -> 风险和反证 -> 下一步核验
-```
+Serenity Research Skill 做的就是这件事。它借鉴 Serenity / @aleabitoreddit 公开内容里可观察到的研究路径，把一个 Agent 训练成更偏供应链视角的研究助手：少一点热门票列表，多一点产业链位置、证据强度和反证条件。
 
-> Research support only. 本项目只做研究、排序和推理；最终买卖决策由用户自己负责。
+它不会告诉你“买什么”。它更适合用来回答：
 
-## 适合谁
+- 这个方向应该先看哪几层产业链？
+- 这家公司到底卡住什么，还是只是在蹭主题？
+- 证据是订单、财报、客户认证，还是只是合作公告和社媒讨论？
+- 如果判断错了，最先会从哪里暴露出来？
 
-- 每天看到 AI 半导体、CPO、机器人、电力设备、HBM、先进封装等热点，但不知道该从哪条产业链下手的人。
-- 想判断一家公司是真正卡住产业链，还是只是在蹭概念的人。
-- 想让 Agent 帮自己建立固定投研流程，而不是只输出热门股票列表的人。
-- 想把 thesis 做成可复盘证据链的研究者。
-
-## 它怎么工作
-
-Serenity Research Skill 强制 Agent 先研究系统，再讨论股票。
-
-1. **先看需求来自哪里**  
-   例如 AI 集群、数据中心、机器人量产、先进封装扩产。
-
-2. **再看系统变化**  
-   哪个旧设计开始吃紧：带宽、功耗、散热、良率、材料纯度、认证周期、产能爬坡。
-
-3. **然后拆产业链层级**  
-   下游需求、系统集成、模块、芯片/器件、设备、材料、测试、基础设施。
-
-4. **找真正的供应链卡点**  
-   低供应商数量、长验证周期、难扩产、客户认证严格、材料/工艺门槛高。
-
-5. **最后回到候选公司**  
-   给出研究优先级、证据强度、缺失证据、主要风险、反证条件和下一步核验。
-
-## 内置 Playbooks
-
-| 方向 | 适合研究的问题 |
-|---|---|
-| CPO / 硅光 | CPO、LPO、硅光、外部光源、DFB/CW laser、800G/1.6T |
-| 先进封装 | Chiplet、CoWoS-like capacity、HBM integration、bonding、substrate |
-| AI 电力基础设施 | 数据中心电力、变压器、开关柜、UPS、grid connection |
-| HBM / 内存基础设施 | HBM、DDR5、MRDIMM、CXL、PCIe Retimer、enterprise SSD |
-| 机器人 | 执行器、减速器、丝杠、力/触觉、灵巧手、量产测试 |
-| 半导体设备材料 | 刻蚀、CMP、减薄、清洗、沉积、耗材、量检测 |
-
-## 典型用法
-
-### 主题扫描
-
-```text
-用 serenity-research-skill 深度调研现在 A 股 AI 半导体产业链。
-请联网查公告、财报、问询函、互动易、招投标、环评/能评、专利、客户认证和财务质量。
-先排产业链层级，再找 5 个最值得优先研究的标的。
-说明卡住的环节、产业链位置、证据、排序理由、主要风险和下一步核验。
-```
-
-### 单公司挑战
+## 一个典型问题
 
 ```text
 用 serenity-research-skill 挑战 Sivers Semiconductors 是不是 CPO 核心供应商。
@@ -80,7 +34,61 @@ Serenity Research Skill 强制 Agent 先研究系统，再讨论股票。
 什么情况说明这个判断应该降级？
 ```
 
-### 多公司比较
+理想回答不会直接把 Sivers 贴成“CPO 核心”。它应该先把位置说清楚：Sivers 更接近 InP DFB/CW laser array / external light source 这一层。GF、Jabil、Ayar 这类合作是有价值的线索，但 reference design、样品、合作公告和量产订单不是一回事。
+
+这就是这个 Skill 想固定下来的研究习惯。
+
+## 它会逼 Agent 做什么
+
+普通的热点分析很容易从故事跳到股票。这个 Skill 会把中间几步补上：
+
+```text
+需求变化
+系统哪里开始吃紧
+产业链分成哪些层
+哪一层最难扩产或替代
+哪些公司靠近这层
+证据是什么
+缺什么证据
+什么情况说明判断要降级
+```
+
+这个顺序能拦住很多套话，尤其是那种一上来就给“热门标的 + 大空间 + 高景气”的回答。
+
+## 内置的几个研究入口
+
+| Playbook | 适合拿来查什么 |
+|---|---|
+| CPO / 硅光 | 外部光源、DFB/CW laser、硅光平台、800G/1.6T、LPO/CPO |
+| 先进封装 | chiplet、HBM integration、bonding、substrate、CoWoS-like capacity |
+| AI 电力基础设施 | 数据中心电力、变压器、开关柜、UPS、grid connection |
+| HBM / 内存基础设施 | HBM、DDR5、MRDIMM、CXL、PCIe Retimer、enterprise SSD |
+| 机器人 | 执行器、减速器、丝杠、力/触觉、灵巧手、量产测试 |
+| 半导体设备材料 | 刻蚀、CMP、减薄、清洗、沉积、耗材、量检测 |
+
+这些文件都在 `references/` 里。它们不是行业报告，只是给 Agent 用的检查清单：这个主题应该拆哪些层，哪些证据更硬，哪些说法最容易误导。
+
+## 适合怎么问
+
+### 扫一个主题
+
+```text
+用 serenity-research-skill 深度调研现在 A 股 AI 半导体产业链。
+请联网查公告、财报、问询函、互动易、招投标、环评/能评、专利、客户认证和财务质量。
+先排产业链层级，再找 5 个最值得优先研究的标的。
+说明卡住的环节、产业链位置、证据、排序理由、主要风险和下一步核验。
+```
+
+### 挑战一家公司
+
+```text
+用 serenity-research-skill 挑战这家公司“CPO 核心供应商”的说法。
+它到底卡在哪一层？
+证据是量产订单、reference design、样品、合作公告，还是社媒线索？
+什么情况说明这个判断应该降级？
+```
+
+### 比较几个候选
 
 ```text
 用 serenity-research-skill 比较 A、B、C 三家公司。
@@ -88,59 +96,61 @@ Serenity Research Skill 强制 Agent 先研究系统，再讨论股票。
 输出：产业链卡点、证据强度、缺失证据、主要风险、下一步核验。
 ```
 
-### 学习方法
+### 学方法
 
 ```text
 带我训练 Serenity 式产业链研究方法，每次只问我一个问题。
 ```
 
-更多模板见：[USAGE.zh-CN.md](USAGE.zh-CN.md) 和 [assets/research-prompt-pack.md](assets/research-prompt-pack.md)。
+更多中文用法写在 [USAGE.zh-CN.md](USAGE.zh-CN.md)。
 
-## 输出长什么样
+## 输出应该长什么样
 
-一个好的输出应该先排层级，再排公司：
+我希望它先给层级判断，再给公司名单。比如：
 
 ```text
-先排产业链层级，再排公司。我会优先看三层：
-1. 光源 / laser array
-2. 硅光平台 / reference design
-3. 封装与可靠性测试
+我会先看三层：外部光源、硅光平台、封装与可靠性测试。
 
-原因是这些环节更接近真实扩产约束。整模块和热门整机叙事可以继续跟踪，
-但如果缺少客户认证、量产订单和收入结构变化，就不能排在最前。
+光源层排前面，是因为 CPO/LPO 要解决功耗、密度和可靠性问题时，
+激光阵列的认证、稳定性和供货能力会变得很敏感。
+
+某家公司如果只有合作公告，还不能直接算量产赢家。
+要继续查客户样品、订单、收入占比、毛利率和是否存在第二供应商。
 ```
 
-公司 ranking 通常包含：
+公司表可以很朴素：
 
 ```text
 标的 / 代码 / 产业链卡点 / 卡住什么 / 证据强度 / 缺什么证据 / 主要风险 / 下一步核验
 ```
 
-## 证据标准
+## 证据怎么分
 
-强证据：
+强证据一般来自：
 
 ```text
 年报、季报、交易所公告、SEC/HKEX/SSE/SZSE 文件、电话会、官方订单、专利、标准、监管项目文件
 ```
 
-中等证据：
+中等证据一般来自：
 
 ```text
 可信媒体、行业媒体、协会数据、公司官网、专家研究、上下游公开交叉验证
 ```
 
-弱证据：
+弱证据包括：
 
 ```text
 X/Twitter、Reddit、KOL 帖子、截图、论坛、传闻、单纯股价异动
 ```
 
-核心原则：社媒只能做线索，不能单独支撑高优先级结论。
+社媒内容可以拿来找线索，但不应该单独支撑高优先级结论。这个规则看起来啰嗦，但对小盘股尤其重要。
 
-## 本地评分
+## 本地评分脚本
 
-生成评分模板：
+仓库里带了一个很小的 Python 脚本，用来把 thesis 打成研究优先级分数。它不是估值模型，只是帮你避免“故事很顺，所以分很高”。
+
+生成模板：
 
 ```bash
 python scripts/serenity_scorecard.py --template > my-company.json
@@ -158,7 +168,7 @@ python scripts/serenity_scorecard.py --anchors
 python scripts/serenity_scorecard.py --format md my-company.json
 ```
 
-评分脚本会根据证据和风险触发封顶：
+脚本里有几个封顶规则：
 
 ```text
 没有 primary 或 medium 证据：最高 54
@@ -168,6 +178,8 @@ liquidity >= 4：最高 70
 dilution_financing >= 4：最高 75
 accounting_quality >= 4：最高 75
 ```
+
+换句话说，一个只有 X 帖子和股价异动支撑的想法，即使故事再漂亮，也不该被打成 top priority。
 
 ## 安装
 
@@ -197,9 +209,7 @@ mkdir -p "$SKILL_DIR"
 cp -R SKILL.md LICENSE references assets scripts examples agents "$SKILL_DIR"/
 ```
 
-### 其他 AgentSkills-compatible 客户端
-
-把以下内容放进对应客户端的 `serenity-research-skill/` 目录即可：
+其他兼容 Agent Skills 的客户端，只要把下面这些放进 `serenity-research-skill/` 目录即可：
 
 ```text
 SKILL.md
@@ -213,25 +223,15 @@ agents/
 
 ## 验证
 
-校验 Skill 结构：
-
 ```bash
 python scripts/validate_skill.py .
-```
-
-运行 eval：
-
-```bash
 python scripts/run_evals.py
-```
-
-运行保存的实战响应 eval：
-
-```bash
 python scripts/run_evals.py --response-dir evals/responses
 ```
 
-## 仓库结构
+`evals/forward-test-report.md` 里放了一轮实战测评记录，包括 Sivers CPO 挑战和机器人产业链扫描。
+
+## 目录
 
 ```text
 serenity-research-skill/
@@ -262,21 +262,11 @@ serenity-research-skill/
     └── forward-test-report.md
 ```
 
-## 研究边界
+## 边界
 
-Serenity Research Skill 是独立的公开方法论项目，灵感来自 [Serenity / @aleabitoreddit](https://x.com/aleabitoreddit) 公开内容中可观察到的研究范式。它只处理公开信息，帮助做研究、排序、证据核验和风险拆解。
+这是一个公开方法论项目，灵感来自 Serenity / @aleabitoreddit 公开内容里可观察到的研究范式。它不是 Serenity 官方产品，也不代表 Serenity 本人。
 
-它不会：
-
-- 执行交易；
-- 管理账户；
-- 给出收益承诺；
-- 使用非公开重大信息；
-- 把社媒传闻当成事实。
-
-## Attribution
-
-This project is inspired by publicly observable research patterns associated with Serenity / @aleabitoreddit. It is an independent methodology and tooling project, not an official product from Serenity.
+它只处理公开信息，帮助做研究、排序、证据核验和风险拆解。它不执行交易，不管理账户，不承诺收益，也不应该把非公开信息或社媒传闻当成事实。
 
 ## License
 
